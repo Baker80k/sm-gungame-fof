@@ -850,7 +850,20 @@ public Action:Timer_GiveWeapon( Handle:hTimer, Handle:hPack )
     WriteLog( "Timer_GiveWeapon(%d): %L", iClient, iClient );
 
     new iWeapon;
-    if( ( iWeapon = GivePlayerItem( iClient, szWeapon ) ) > MaxClients )
+    PrintToServer("%sAttempting to give %s to player %d", CONSOLE_PREFIX, szWeapon, iClient);
+    iWeapon = GivePlayerItem( iClient, szWeapon );
+    if (iWeapon == -1) {
+        // Weapon is custom, gotta use CustomGuns Native
+        // No easy way to get the weapon entity out of this at the moment, setting it to something random
+        // But that shouldn't be a problem since the rest of this function is irrelevant for custom weapons
+        int iWeapon = CG_GiveGun(iClient, szWeapon);
+        if (iWeapon == -1)
+        {
+            WriteLog( "Timer_GiveWeapon(%d): failed to generate '%s'", iClient, szWeapon );
+            LogError( "Failed to generate %s", szWeapon );
+        }
+    }
+    if( iWeapon > MaxClients )
     {
         WriteLog( "Timer_GiveWeapon(%d): generated %s/%d", iClient, szWeapon, iWeapon );
 
