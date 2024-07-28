@@ -13,8 +13,9 @@
 #include <sourcemod>
 #include <sdktools>
 #include <sdkhooks>
+#include <customguns>
 #undef REQUIRE_EXTENSIONS
-#tryinclude <steamworks>
+//#tryinclude <steamworks>
 
 #define PLUGIN_VERSION "1.10.0"
 #define PLUGIN_NAME "[FoF] Gun Game"
@@ -75,7 +76,7 @@ new String:szWinner[MAX_NAME_LENGTH];
 new iLeader = 0;
 new iMaxLevel = 1;
 
-new iPlayerLevel[MAXPLAYERS+1];
+new iPlayerLevel[MAXPLAYERS+1];             // present weapon?
 new bool:bUpdateEquipment[MAXPLAYERS+1];
 new Float:flLastKill[MAXPLAYERS+1];
 new Float:flLastLevelUP[MAXPLAYERS+1];
@@ -113,13 +114,13 @@ public OnPluginStart()
     CreateConVar("fof_gungame_version", PLUGIN_VERSION, PLUGIN_NAME,
             FCVAR_SPONLY | FCVAR_REPLICATED | FCVAR_NOTIFY | FCVAR_DONTRECORD);
 
-    CreateConVar( "fof_gungame_enabled", "0", _, FCVAR_NOTIFY, true, 0.0, true, 1.0 );
-    HookConVarChange( fof_gungame_config = CreateConVar( "fof_gungame_config", "gungame_weapons.txt", _, 0 ), OnCfgConVarChanged );
+    CreateConVar( "fof_gungame_enabled", "1", _, FCVAR_NOTIFY, true, 0.0, true, 1.0 );
+    HookConVarChange( fof_gungame_config = CreateConVar( "fof_gungame_config", "goongame_weapons.txt", _, 0 ), OnCfgConVarChanged );
     HookConVarChange( fof_gungame_fists = CreateConVar( "fof_gungame_fists", "1", "Allow or disallow fists.", FCVAR_NOTIFY, true, 0.0, true, 1.0 ), OnConVarChanged );
     HookConVarChange( fof_gungame_equip_delay = CreateConVar( "fof_gungame_equip_delay", "0.0", "Seconds before giving new equipment.", FCVAR_NOTIFY, true, 0.0 ), OnConVarChanged );
     HookConVarChange( fof_gungame_heal = CreateConVar( "fof_gungame_heal", "25", "Amount of health to restore on each kill.", FCVAR_NOTIFY, true, 0.0 ), OnConVarChanged );
     HookConVarChange( fof_gungame_drunkness = CreateConVar( "fof_gungame_drunkness", "6.0", _, FCVAR_NOTIFY ), OnConVarChanged );
-    HookConVarChange( fof_gungame_suicides = CreateConVar( "fof_gungame_suicides", "1", "Set 0 to disallow suicides, level down for it.", FCVAR_NOTIFY ), OnConVarChanged );
+    HookConVarChange( fof_gungame_suicides = CreateConVar( "fof_gungame_suicides", "0", "Set 0 to disallow suicides, level down for it.", FCVAR_NOTIFY ), OnConVarChanged );
     HookConVarChange( fof_gungame_logfile = CreateConVar( "fof_gungame_logfile", "", _, 0 ), OnConVarChanged );
     fof_sv_dm_timer_ends_map = FindConVar( "fof_sv_dm_timer_ends_map" );
     HookConVarChange( mp_bonusroundtime = FindConVar( "mp_bonusroundtime" ), OnConVarChanged );
@@ -226,7 +227,7 @@ RemoveCrates()
 
 public OnConfigsExecuted()
 {
-    SetGameDescription(GAME_DESCRIPTION);
+    //SetGameDescription(GAME_DESCRIPTION);
     
     AllowMapEnd( false );
     
@@ -569,6 +570,7 @@ public Event_RoundStart(Event:event, const String:name[], bool:dontBroadcast)
 
 public Action:Hook_OnTakeDamage( iVictim, &iAttacker, &iInflictor, &Float:flDamage, &iDmgType, &iWeapon, Float:vecDmgForce[3], Float:vecDmgPosition[3], iDmgCustom )
 {
+    // This is just for the win condition. I've never seen this work, completely ignoring
     if( 0 < iVictim <= MaxClients && IsClientInGame( iVictim ) )
     {
         //PrintToChat( iVictim, "cid#%d: dmgtype: %d, killer: %d (%d), dmg: %f, wpn: %d", iVictim, iDmgType, iAttacker, iInflictor, flDamage, iWeapon );
@@ -688,6 +690,7 @@ public Action:Timer_AllowMapEnd( Handle:hTimer, any:iUserID )
 
 public Action:Timer_RespawnPlayers( Handle:hTimer )
 {
+    // This just removes all player's weapons on spawn
     AllowMapEnd( true );
 
     iWinner = 0;
@@ -896,7 +899,7 @@ public Action:Timer_Repeat(Handle:timer)
     //fistful of zombies to set it back.
     if (g_AutoSetGameDescription)
     {
-         SetGameDescription(GAME_DESCRIPTION);
+         //SetGameDescription(GAME_DESCRIPTION);
          g_AutoSetGameDescription = false;
     }
 
@@ -1186,14 +1189,14 @@ stock LeaderCheck( bool:bShowMessage = true )
     return nLeaders;
 }
 
-stock bool:SetGameDescription(String:description[])
-{
-#if defined _SteamWorks_Included
-    return SteamWorks_SetGameDescription(description);
-#else
-    return false;
-#endif
-}
+// stock bool:SetGameDescription(String:description[])
+// {
+// #if defined _SteamWorks_Included
+//     return SteamWorks_SetGameDescription(description);
+// #else
+//     return false;
+// #endif
+// }
 
 stock WriteLog( const String:szFormat[], any:... )
 {

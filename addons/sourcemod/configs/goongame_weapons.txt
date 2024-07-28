@@ -1,0 +1,91 @@
+"gungame_weapons"
+{
+	"1"
+	{
+		"weapon_brownbess"	""
+	}
+	"2"
+	{
+		"weapon_shotgun"	""
+	}
+	"3"
+	{
+		"weapon_sharps"	""
+	}
+	"4"
+	{
+		"weapon_machete"	""
+	}
+	"5"
+	{
+		"weapon_spencer"	""
+	}
+	"6"
+	{
+		"weapon_peacemaker"	""
+	}
+	"7"
+	{
+		"weapon_coachgun"	""
+	}
+	"8"
+	{
+		"weapon_henryrifle"	""
+	}
+	"9"
+	{
+		"weapon_schofield"	""
+	}
+	"10"
+	{
+		"weapon_maresleg"	""
+	}
+	"11"
+	{
+		"weapon_carbine"	""
+	}
+	"12"
+	{
+		"weapon_remington_army"	""
+	}
+	"13"
+	{
+		"weapon_axe"	""
+	}
+	"14"
+	{
+		"weapon_coltnavy"	""
+	}
+	"15"
+	{
+		"weapon_volcanic"	""
+	}
+	"16"
+	{
+		"weapon_bow"	""
+	}
+    "17"
+    {
+        "weapon_hammerless" ""
+    }
+	"18"
+	{
+		"weapon_deringer"	"weapon_deringer"
+	}
+	"19"
+	{
+		"weapon_sawedoff_shotgun"	""
+	}
+	"20"
+	{
+		"weapon_dynamite"	""
+	}
+	"21"
+	{
+		"weapon_knife"	""
+	}
+	"winner"
+	{
+		"weapon_dynamite"	"weapon_smg1"
+	}
+}
