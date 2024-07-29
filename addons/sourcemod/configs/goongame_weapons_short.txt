@@ -1,0 +1,31 @@
+"gungame_weapons"
+{
+	"1"
+	{
+		"weapon_bigiron"	""
+	}
+	"2"
+	{
+		"weapon_shovel"	""
+	}
+	"3"
+	{
+		"weapon_guncoach"	""
+	}
+	"4"
+	{
+		"weapon_brownbess"	""
+	}
+	"5"
+	{
+		"weapon_weeze_wacker"	""
+	}
+	"6"
+	{
+		"weapon_oddball"	""
+	}
+	"winner"
+	{
+		"weapon_dynamite"	"weapon_smg1"
+	}
+}
