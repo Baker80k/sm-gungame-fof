@@ -66,66 +66,62 @@
 	}
 	"17"
 	{
-		"weapon_shovel"	""
+		"weapon_coachgun"	""
 	}
 	"18"
 	{
-		"weapon_coachgun"	""
+		"weapon_remington_army"	""
 	}
 	"19"
 	{
-		"weapon_remington_army"	""
+		"weapon_volcanic"	""
 	}
 	"20"
 	{
-		"weapon_volcanic"	""
+		"weapon_sawedoff_shotgun"	"weapon_ghostgun2"
 	}
 	"21"
 	{
-		"weapon_sawedoff_shotgun"	"weapon_ghostgun2"
+		"weapon_guncoach"	""
 	}
 	"22"
 	{
-		"weapon_guncoach"	""
+		"weapon_axe"	""
 	}
 	"23"
 	{
-		"weapon_axe"	""
+		"weapon_deringer"	"weapon_deringer2"
 	}
 	"24"
 	{
-		"weapon_deringer"	"weapon_deringer2"
+		"weapon_brownbess"	""
 	}
 	"25"
 	{
-		"weapon_brownbess"	""
+		"weapon_hammerless"	""
 	}
 	"26"
 	{
-		"weapon_hammerless"	""
+		"weapon_knife"	""
 	}
 	"27"
 	{
-		"weapon_knife"	""
+		"weapon_dynamite_belt"	"weapon_dynamite_yellow"
 	}
 	"28"
 	{
-		"weapon_dynamite_belt"	"weapon_dynamite_yellow"
+		"weapon_weeze_wacker"	""
 	}
 	"29"
 	{
-		"weapon_weeze_wacker"	""
-	}
-	"30"
-	{
 		"weapon_dynamite"	""
 	}
-	"31"
+	"30"
 	{
 		"weapon_fists_ghost"	"weapon_ghostgun"
 	}
 	"winner"
 	{
-		"weapon_oddball"	""
+		"weapon_walker"	""
 	}
 }
