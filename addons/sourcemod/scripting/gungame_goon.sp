@@ -856,7 +856,7 @@ public Action:Timer_GiveWeapon( Handle:hTimer, Handle:hPack )
         // Weapon is custom, gotta use CustomGuns Native
         // No easy way to get the weapon entity out of this at the moment, setting it to something random
         // But that shouldn't be a problem since the rest of this function is irrelevant for custom weapons
-        int iWeapon = CG_GiveGun(iClient, szWeapon);
+        int iWeapon = CG_GiveGun(iClient, szWeapon, true);
         if (iWeapon == -1)
         {
             WriteLog( "Timer_GiveWeapon(%d): failed to generate '%s'", iClient, szWeapon );
