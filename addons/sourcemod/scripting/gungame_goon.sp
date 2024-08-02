@@ -89,6 +89,8 @@ new Float:flStart[MAXPLAYERS+1];
 new bool:bInTheLead[MAXPLAYERS+1];
 new bool:bWasInTheLead[MAXPLAYERS+1];
 
+new bool:bSwapNeeded[MAXPLAYERS+1];
+
 new Handle:g_Timer_GiveWeapon1[MAXPLAYERS+1] = {INVALID_HANDLE, ...};
 new Handle:g_Timer_GiveWeapon2[MAXPLAYERS+1] = {INVALID_HANDLE, ...};
 
@@ -816,11 +818,18 @@ public Action:Timer_UpdateEquipment( Handle:hTimer, any:iUserID )
         WritePackCell( hPack1, iUserID );
         WritePackString( hPack1, szPlayerWeapon[0] );
 
+        if (szPlayerWeapon[1][0] != '\0') {
+            new Handle:hPackS;
+            CreateDataTimer(flEquipDelay + 0.9, Timer_SwapWeapon, hPackS, TIMER_FLAG_NO_MAPCHANGE|TIMER_DATA_HNDL_CLOSE );
+            WritePackCell(hPackS, iClient);
+        }
+
         new Handle:hPack2;
         //if(g_Timer_GiveWeapon2[iClient] != INVALID_HANDLE) CloseHandle(g_Timer_GiveWeapon2[iClient]);
-        g_Timer_GiveWeapon2[iClient] = CreateDataTimer( flEquipDelay + 0.18, Timer_GiveWeapon, hPack2, TIMER_FLAG_NO_MAPCHANGE|TIMER_DATA_HNDL_CLOSE );
+        g_Timer_GiveWeapon2[iClient] = CreateDataTimer( flEquipDelay + 2.0, Timer_GiveWeapon, hPack2, TIMER_FLAG_NO_MAPCHANGE|TIMER_DATA_HNDL_CLOSE );
         WritePackCell( hPack2, iUserID );
-        WritePackString( hPack2, szPlayerWeapon[1] );
+        WritePackString( hPack2, szPlayerWeapon[1]);
+
 
         WriteLog( "Timer_GiveWeapon(%d): Updating the loadout. Level #%d, weapon1: '%s', weapon2: '%s'%s.", iClient, iPlayerLevel[iClient], szPlayerWeapon[0], szPlayerWeapon[1], iClient == iWinner ? " (winner)" : "" );
     }
@@ -846,12 +855,14 @@ public Action:Timer_GiveWeapon( Handle:hTimer, Handle:hPack )
     ReadPackString( hPack, szWeapon, sizeof( szWeapon ) );
     if( szWeapon[0] == '\0' )
         return Plugin_Stop;
+    if( szWeapon[strlen(szWeapon)-1] == '2' )
+        szWeapon[strlen(szWeapon)-1] = '\0';
 
     WriteLog( "Timer_GiveWeapon(%d): %L", iClient, iClient );
 
     new iWeapon;
-    PrintToServer("%sAttempting to give %s to player %d", CONSOLE_PREFIX, szWeapon, iClient);
     iWeapon = GivePlayerItem( iClient, szWeapon );
+    PrintToServer("%sAttempting to give %s to player %d. Success? %d", CONSOLE_PREFIX, szWeapon, iClient, iWeapon);
     if (iWeapon == -1) {
         // Weapon is custom, gotta use CustomGuns Native
         // No easy way to get the weapon entity out of this at the moment, setting it to something random
@@ -878,6 +889,7 @@ public Action:Timer_GiveWeapon( Handle:hTimer, Handle:hPack )
         CreateDataTimer( 0.1, Timer_UseWeapon, hPack1, TIMER_FLAG_NO_MAPCHANGE|TIMER_DATA_HNDL_CLOSE );
         WritePackCell( hPack1, iUserID );
         WritePackString( hPack1, szWeapon );
+
     }
     else
     {
@@ -904,6 +916,21 @@ public Action:Timer_UseWeapon( Handle:hTimer, Handle:hPack )
 
     UseWeapon( iClient, szWeapon );
     return Plugin_Stop;
+}
+
+public Action:Timer_SwapWeapon(Handle:hTimer, Handle:hPack) {
+    ResetPack(hPack);
+    int iClient = ReadPackCell(hPack);
+    bSwapNeeded[iClient] = true;
+}
+
+public Action:OnPlayerRunCmd(client, &buttons, &impulse, Float:vel[3], Float:angles[3], &weapon) {
+    if (bSwapNeeded[client]) {
+        buttons |= IN_ALT1;
+        bSwapNeeded[client] = false;
+        PrintToServer("Forcing swap of weapons");
+    }
+    return Plugin_Continue;
 }
 
 public Action:Timer_Repeat(Handle:timer)
@@ -1038,8 +1065,8 @@ if( 0 < iClient <= MaxClients && IsClientInGame( iClient ) )
                 if( IsValidEdict( ( iWeapon = GetEntPropEnt( iClient, Prop_Send, "m_hMyWeapons", s ) ) ) )
                 {
                     GetEntityClassname( iWeapon, szClassname, sizeof( szClassname ) );
-                    //if( szClassname[strlen(szClassname)-1] == '2' )
-                    //  szClassname[strlen(szClassname)-1] = '\0';
+                    if( szClassname[strlen(szClassname)-1] == '2' )
+                        szClassname[strlen(szClassname)-1] = '\0';
                     if( StrEqual( szClassname, szItem ) )
                     {
                         //EquipPlayerWeapon( iClient, iWeapon );
@@ -1050,6 +1077,7 @@ if( 0 < iClient <= MaxClients && IsClientInGame( iClient ) )
             if( bFound )
             {
                 WriteLog( "UseWeapon(%d): use %s", iClient, szItem );
+                PrintToServer("UseWeapon(%d): use %s", iClient, szItem);
                 FakeClientCommandEx( iClient, "use %s", szItem );
                 flLastUse[iClient] = flCurTime;
             }
