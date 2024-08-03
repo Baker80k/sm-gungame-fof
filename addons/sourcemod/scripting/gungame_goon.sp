@@ -106,6 +106,9 @@ public Plugin:myinfo =
 
 public APLRes:AskPluginLoad2( Handle:hPlugin, bool:bLateLoad, String:szError[], iErrorLength )
 {
+    RegPluginLibrary("gungame_goon");
+
+    CreateNative("GunGame_PrintClientDebug", Native_PrintClientDebug);
     bLateLoaded = bLateLoad;
     return APLRes_Success;
 }
@@ -815,6 +818,9 @@ public Action:Timer_UpdateEquipment( Handle:hTimer, any:iUserID )
             return Plugin_Stop;
         }
 
+        // Clear inventory before trying to give weapon
+        CG_ClearInventory(iClient);
+
         new Handle:hPack1;
         //if(g_Timer_GiveWeapon1[iClient] != INVALID_HANDLE) CloseHandle(g_Timer_GiveWeapon1[iClient]);
         g_Timer_GiveWeapon1[iClient] = CreateDataTimer( flEquipDelay + 0.05, Timer_GiveWeapon, hPack1, TIMER_FLAG_NO_MAPCHANGE|TIMER_DATA_HNDL_CLOSE );
@@ -1281,4 +1287,9 @@ public Action:Command_DumpScores(caller, args)
     }
     PrintToConsole(caller, "---------------------------------");
     return Plugin_Handled;
+}
+
+public Native_PrintClientDebug(Handle plugin, numParams) {
+    int client = GetNativeCell(1);
+    PrintToChatAll("%sStatus %d", CONSOLE_PREFIX, client);
 }
