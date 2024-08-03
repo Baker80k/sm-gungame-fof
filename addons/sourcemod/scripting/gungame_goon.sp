@@ -48,7 +48,6 @@ new String:g_RoundStartSounds[][] =
 #define HUD2_X 0.18
 #define HUD2_Y 0.10
 
-new Handle:fof_gungame_config = INVALID_HANDLE;
 new Handle:fof_gungame_fists = INVALID_HANDLE;
 new Handle:fof_gungame_equip_delay = INVALID_HANDLE;
 new Handle:fof_gungame_heal = INVALID_HANDLE;
@@ -117,7 +116,7 @@ public OnPluginStart()
             FCVAR_SPONLY | FCVAR_REPLICATED | FCVAR_NOTIFY | FCVAR_DONTRECORD);
 
     CreateConVar( "fof_gungame_enabled", "1", _, FCVAR_NOTIFY, true, 0.0, true, 1.0 );
-    HookConVarChange( fof_gungame_config = CreateConVar( "fof_gungame_config", "goongame_weapons.txt", _, 0 ), OnCfgConVarChanged );
+    //HookConVarChange( fof_gungame_config = CreateConVar( "fof_gungame_config", "goongame_weapons.txt", _, 0 ), OnCfgConVarChanged );
     HookConVarChange( fof_gungame_fists = CreateConVar( "fof_gungame_fists", "1", "Allow or disallow fists.", FCVAR_NOTIFY, true, 0.0, true, 1.0 ), OnConVarChanged );
     HookConVarChange( fof_gungame_equip_delay = CreateConVar( "fof_gungame_equip_delay", "0.0", "Seconds before giving new equipment.", FCVAR_NOTIFY, true, 0.0 ), OnConVarChanged );
     HookConVarChange( fof_gungame_heal = CreateConVar( "fof_gungame_heal", "25", "Amount of health to restore on each kill.", FCVAR_NOTIFY, true, 0.0 ), OnConVarChanged );
@@ -157,6 +156,7 @@ public OnPluginStart()
 
         RestartTheGame();
     }
+    ReloadConfigFile();
 }
 
 public OnPluginEnd()
@@ -253,9 +253,11 @@ stock ReloadConfigFile()
     iMaxLevel = 1;
     
     new String:szConfigPath[PLATFORM_MAX_PATH], String:szNextLevel[16];
-    GetConVarString( fof_gungame_config, szConfigPath, sizeof( szConfigPath ) );
+    //GetConVarString( fof_gungame_config, szConfigPath, sizeof( szConfigPath ) );
+    StrCat(szConfigPath, sizeof( szConfigPath ), "goongame_weapons.txt");
     BuildPath( Path_SM, szConfigPath, sizeof( szConfigPath ), "configs/%s", szConfigPath );
     IntToString( iMaxLevel, szNextLevel, sizeof( szNextLevel ) );
+    PrintToServer("Loading Configs from %s", szConfigPath);
     
     if( hWeapons != INVALID_HANDLE )
         CloseHandle( hWeapons );
@@ -352,6 +354,7 @@ public Event_PlayerSpawn( Handle:hEvent, const String:szEventName[], bool:bDontB
         bFirstSpawn[iClient] = false;
         flStart[iClient] = GetGameTime();
         CreateTimer( 2.0, Timer_Announce, iUserID, TIMER_FLAG_NO_MAPCHANGE );
+        FakeClientCommandEx(iClient, "say nobots");
     }
     
     CreateTimer( 0.1, Timer_UpdateEquipment, iUserID, TIMER_FLAG_NO_MAPCHANGE );

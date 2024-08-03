@@ -26,7 +26,7 @@
 	}
 	"7"
 	{
-		"weapon_mauser"	""
+		"weapon_gauss"	""
 	}
 	"8"
 	{
@@ -78,7 +78,7 @@
 	}
 	"20"
 	{
-		"weapon_sawedoff_shotgun"	"weapon_ghostgun2"
+		"weapon_sawedoff_shotgun"	"weapon_ghostgun"
 	}
 	"21"
 	{
@@ -90,7 +90,7 @@
 	}
 	"23"
 	{
-		"weapon_deringer"	"weapon_deringer2"
+		"weapon_deringer"	"weapon_deringer"
 	}
 	"24"
 	{
@@ -118,7 +118,7 @@
 	}
 	"30"
 	{
-		"weapon_fists_ghost"	"weapon_ghostgun"
+		"weapon_ghostgun"	"weapon_fists_ghost"
 	}
 	"winner"
 	{
