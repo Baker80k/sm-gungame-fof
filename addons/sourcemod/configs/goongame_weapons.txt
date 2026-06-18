@@ -14,113 +14,117 @@
 	}
 	"4"
 	{
-		"weapon_peacemaker"	""
+		"weapon_ak47"	""
 	}
 	"5"
 	{
-		"weapon_henryrifle"	""
+		"weapon_peacemaker"	""
 	}
 	"6"
 	{
-		"weapon_spencer"	""
+		"weapon_henryrifle"	""
 	}
 	"7"
 	{
-		"weapon_gauss"	""
+		"weapon_spencer"	""
 	}
 	"8"
 	{
-		"weapon_schofield"	""
+		"weapon_gauss"	""
 	}
 	"9"
 	{
-		"weapon_shotgun"	""
+		"weapon_schofield"	""
 	}
 	"10"
 	{
-		"weapon_bigiron"	""
+		"weapon_shotgun"	""
 	}
 	"11"
 	{
-		"weapon_carbine"	""
+		"weapon_bigiron"	""
 	}
 	"12"
 	{
-		"weapon_coltnavy"	""
+		"weapon_carbine"	""
 	}
 	"13"
 	{
-		"weapon_bow_black"	"weapon_arrow_black"
+		"weapon_coltnavy"	""
 	}
 	"14"
 	{
-		"weapon_maresleg"	""
+		"weapon_bow_black"	"weapon_arrow_black"
 	}
 	"15"
 	{
-		"weapon_machete"	""
+		"weapon_maresleg"	""
 	}
 	"16"
 	{
-		"weapon_bow"	""
+		"weapon_machete"	""
 	}
 	"17"
 	{
-		"weapon_shovel"	""
+		"weapon_bow"	""
 	}
 	"18"
 	{
-		"weapon_coachgun"	""
+		"weapon_shovel"	""
 	}
 	"19"
 	{
-		"weapon_remington_army"	""
+		"weapon_coachgun"	""
 	}
 	"20"
 	{
-		"weapon_volcanic"	""
+		"weapon_remington_army"	""
 	}
 	"21"
 	{
-		"weapon_sawedoff_shotgun"	"weapon_ghostgun"
+		"weapon_volcanic"	""
 	}
 	"22"
 	{
-		"weapon_guncoach"	""
+		"weapon_sawedoff_shotgun"	"weapon_ghostgun"
 	}
 	"23"
 	{
-		"weapon_axe"	""
+		"weapon_guncoach"	""
 	}
 	"24"
 	{
-		"weapon_deringer"	"weapon_deringer"
+		"weapon_axe"	""
 	}
 	"25"
 	{
-		"weapon_brownbess"	""
+		"weapon_deringer"	"weapon_deringer"
 	}
 	"26"
 	{
-		"weapon_hammerless"	""
+		"weapon_brownbess"	""
 	}
 	"27"
 	{
-		"weapon_knife"	""
+		"weapon_hammerless"	""
 	}
 	"28"
 	{
-		"weapon_dynamite_belt"	"weapon_dynamite_yellow"
+		"weapon_knife"	""
 	}
 	"29"
 	{
-		"weapon_weeze_wacker"	""
+		"weapon_dynamite_belt"	"weapon_dynamite_yellow"
 	}
 	"30"
 	{
-		"weapon_dynamite"	""
+		"weapon_weeze_wacker"	""
 	}
 	"31"
+	{
+		"weapon_dynamite"	""
+	}
+	"32"
 	{
 		"weapon_ghostgun"	"weapon_fists_ghost"
 	}

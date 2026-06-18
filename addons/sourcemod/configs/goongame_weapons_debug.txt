@@ -1,0 +1,31 @@
+"gungame_weapons"
+{
+	"1"
+	{
+		"weapon_walker"	""
+	}
+	"2"
+	{
+		"weapon_deringer"	"weapon_deringer"
+	}
+	"3"
+	{
+		"weapon_schofield"	"weapon_schofield"
+	}
+	"4"
+	{
+		"weapon_brownbess"	""
+	}
+	"5"
+	{
+		"weapon_weeze_wacker"	""
+	}
+	"6"
+	{
+		"weapon_oddball"	""
+	}
+	"winner"
+	{
+		"weapon_dynamite"	"weapon_smg1"
+	}
+}
